@@ -100,6 +100,7 @@ svg .muted{fill:#8a8a8a}
 svg .acc{fill:#2b5d8a}
 svg .it{font-style:italic}
 svg .tiny{font-size:11px;fill:#555}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.4;margin:8px 0 6px}
 thead th{border-top:1.4px solid var(--ink);border-bottom:.8px solid var(--ink);font-weight:400;color:var(--grey);text-align:left;padding:8px 10px 7px 0;vertical-align:bottom}
 tbody td{padding:7px 10px 7px 0;vertical-align:top}
@@ -228,7 +229,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <line x1="0" y1="136" x2="700" y2="136" stroke="#111" stroke-width="0.8" stroke-dasharray="3 3"/>
 <text x="700.0" y="130.0" class="note it" text-anchor="end" >we are here</text>
 </svg>
-<p class="src">Source: ledger\ledger_v1.csv, ledger\backtests.csv, ledger\FOLDER_MAP.md.</p>
+<p class="src">Source: the project’s evidence record and stored estimates.</p>
 <figcaption>Figure 1.</figcaption>
 </figure>
 
@@ -274,7 +275,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <line x1="122" y1="232" x2="404" y2="232" stroke="#111" stroke-width="0.8"/>
 <text x="122.0" y="246.0" class="note" text-anchor="start" >this project: how growth reaches households</text>
 </svg>
-<p class="src">Source: ledger\levers.csv (18 effects from 13 causal results).</p>
+<p class="src">Source: the project’s effects table (18 effects from 13 causal results).</p>
 <figcaption>Figure 2.</figcaption>
 </figure>
 
@@ -282,7 +283,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <p>This is the part I’d point to first. As far as I can tell it is one of the largest open, connected datasets on Indian policy anywhere. I spent most of five days hunting for data, and what exists elsewhere is either extremely expensive for maybe 2 or 3% of what’s here, or simply doesn’t exist in one place. It puts every one of India’s 640 districts, from 1990 to 2024, on one map, and joins things that normally live in different offices, formats and district boundaries: daily rainfall back to 1951, bank credit by district, every village in the census, the rural roads programme’s records, the national count of firms, government health records, school learning surveys, household surveys that follow the same families for seven years, and 718 lines of the Union Budget. District borders have been redrawn many times since 1991. Nine crosswalks put all of it on today’s map.</p>
 <p>Why that matters: most research on this starts by spending months finding and cleaning data, and then answers one question. Here the next question costs an afternoon. Every test we run reads from it and writes its results back with the source and the script attached, so it gets more valuable each time it’s used. It’s the thing every later stage of the map stands on.</p>
 
-<table class="assets">
+<div class="tw"><table class="assets">
 <thead><tr><th>Asset</th><th>What it holds</th><th class="n">Size</th></tr></thead>
 <tbody>
 <tr><td>Project warehouse</td><td>Daily district weather since 1951, bank credit by district, village census, rural roads programme, census of firms, health records, learning surveys, nine boundary crosswalks</td><td class="n">24.1M rows</td></tr>
@@ -292,10 +293,10 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <tr><td>District table</td><td>640 districts × 1990–2024, 204 columns. About a quarter of cells are filled: 45 series run close to every year (weather, credit and similar), the median one only in survey or census years</td><td class="n">22,400 rows</td></tr>
 <tr><td>Evidence record</td><td>88 results of our own and 72 published causal studies, each labelled as proven, pattern or description</td><td class="n">160 rows</td></tr>
 <tr><td>Stored estimates</td><td>86 causal, 158 patterns, 2 placebo checks</td><td class="n">246</td></tr>
-<tr><td>Policy records</td><td>36 policies with rollout dates; 718 Union Budget scheme lines from 57 budget documents; 214 spending records (146 verified)</td><td class="n">968</td></tr>
+<tr><td>Policy records</td><td>36 policies with rollout dates; 718 Union Budget scheme lines from 57 budget documents; 214 tracked published findings (146 verified, 12 disputed, 56 unchecked)</td><td class="n">968</td></tr>
 </tbody>
-</table>
-<p class="tnote">Source: ledger\FOLDER_MAP.md, 17 December. About 23 GB on disk across 45 raw source folders and 42 catalogued datasets. Six databases in all; the two smallest (new downloads and policy scores) are left out of the table.</p>
+</table></div>
+<p class="tnote">Source: project folder inventory, 17 December. About 23 GB on disk across 45 raw source folders and 42 catalogued datasets. Six databases in all; the two smallest (new downloads and policy scores) are left out of the table.</p>
 
 <p>Four small toolkits sit on top. One searches the original data room and quietly fixes a district mix-up in the source (Mahoba and Maharajganj swap codes). One rebuilds the warehouse from raw files in 31 scripts. One scores policies. And one manages the evidence record: its check fails if any number quoted in a result can’t be found in the file it cites. That check has already caught us more than once, which is the point.</p>
 
@@ -336,13 +337,13 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <text x="330.0" y="182.0" class="note faint" text-anchor="start" >← better</text>
 <text x="640.0" y="182.0" class="note faint" text-anchor="end" >worse →</text>
 </svg>
-<p class="src">Source: World Bank PIP; WDI; GGDC/UNU-WIDER Economic Transformation Database. research\engine\transmission\q2q3_metrics_composition\results.md. Pattern, not cause.</p>
+<p class="src">Source: World Bank PIP; WDI; GGDC/UNU-WIDER Economic Transformation Database. Pattern, not cause.</p>
 <figcaption>Figure 3.</figcaption>
 </figure>
 <p>I read this as a limit of coarse data more than proof that the mix of growth doesn’t matter. Growth measured where people work moves almost in step with GDP growth (correlation 0.89), so there’s little separate signal to find, and household surveys often disagree with national accounts. It does tell us not to build a model on three broad sectors.</p>
 
 <h3>Where the bottom 40’s gains came from</h3>
-<p>So we went inside India. Between 2004–05 and 2011–12, real income per person for the national bottom 40% rose about 39% once subsidised food rations are counted as income. Spending rose less: 32% in one survey, 15% in the other. Split by where each extra rupee came from, the story is wages earned off the farm, plus money sent home by migrants.</p>
+<p>So we went inside India. Between 2004–05 and 2011–12, real income per person for the national bottom 40% rose about 39% once subsidised food rations are counted as income. Spending rose less: 32% in one survey, 15% in the other. (The appendix also shows +73%. That figure follows the same households from 2005, and families that start in a bad year tend to bounce back, so it runs higher. Both versions put off-farm wages and remittances at about two thirds of the gain.) Split by where each extra rupee came from, the story is wages earned off the farm, plus money sent home by migrants.</p>
 
 <figure>
 <p class="ft">Off-farm wages carried the bottom 40’s gains, and construction carried the wages.</p>
@@ -406,7 +407,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <text x="168.8" y="149.0" class="lab sm num" text-anchor="start" >2</text>
 </svg></div>
 </div>
-<p class="src">Source: (a) India Human Development Survey I and II, food rations valued at market price minus ration price; (b) National Sample Survey, 2004–05 and 2011–12 employment rounds, wage gain ₹4,194 to ₹6,701 per person a year. ledger\growth_incidence\b40_gain_sources.csv. Accounting, not cause; two separate samples, not the same households.</p>
+<p class="src">Source: (a) India Human Development Survey I and II, food rations valued at market price minus ration price; (b) National Sample Survey, 2004–05 and 2011–12 employment rounds, wage gain ₹4,194 to ₹6,701 per person a year. Accounting, not cause; two separate samples, not the same households.</p>
 <figcaption>Figure 4.</figcaption>
 </figure>
 
@@ -425,48 +426,48 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <text x="29.0" y="125.0" class="note faint num" text-anchor="end" >20</text>
 <line x1="34" y1="55.0" x2="330" y2="55.0" stroke="#d9d9d9" stroke-width="0.6"/>
 <text x="29.0" y="59.0" class="note faint num" text-anchor="end" >40</text>
-<line x1="198.44444444444446" y1="22" x2="198.44444444444446" y2="220" stroke="#111" stroke-width="0.8" stroke-dasharray="3 3"/>
-<text x="202.4" y="30.0" class="note" text-anchor="start" >25% construction</text>
+<line x1="173.62264150943398" y1="22" x2="173.62264150943398" y2="220" stroke="#111" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="177.6" y="30.0" class="note" text-anchor="start" >25% construction</text>
 <text x="34.0" y="236.0" class="note faint num" text-anchor="middle" >0</text>
-<text x="99.8" y="236.0" class="note faint num" text-anchor="middle" >10</text>
-<text x="165.6" y="236.0" class="note faint num" text-anchor="middle" >20</text>
-<text x="231.3" y="236.0" class="note faint num" text-anchor="middle" >30</text>
-<text x="297.1" y="236.0" class="note faint num" text-anchor="middle" >40</text>
-<line x1="200.44444444444446" y1="156.2646613949513" x2="328.0" y2="156.2646613949513" stroke="#2b5d8a" stroke-width="1.6"/>
-<text x="202.4" y="151.3" class="note num acc" text-anchor="start" >9.3%</text>
-<line x1="36.0" y1="101.92324070387865" x2="196.44444444444446" y2="101.92324070387865" stroke="#666" stroke-width="1.6"/>
-<text x="38.0" y="96.9" class="note num " text-anchor="start" >25.8%</text>
-<circle cx="136.1724107017205" cy="42.318773208948926" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<text x="141.2" y="45.8" class="tiny" text-anchor="start" >Andhra P.</text>
-<circle cx="62.75013002180711" cy="45.3476617049059" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<text x="67.8" y="48.8" class="tiny" text-anchor="start" >Goa</text>
-<circle cx="93.63138117363165" cy="70.22338169554948" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="74.89969457410734" cy="70.88401848166893" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="135.23909556228693" cy="86.62929948843302" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="157.79259367968325" cy="89.5977735824446" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="229.5779410745575" cy="100.5814790592469" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<text x="234.6" y="104.1" class="tiny" text-anchor="start" >Punjab</text>
-<circle cx="38.54826420727878" cy="109.17601371296149" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="146.11778958402704" cy="113.27215555638921" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="299.1115275693246" cy="120.15744181198447" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<text x="304.1" y="123.7" class="tiny" text-anchor="start" >Odisha</text>
-<circle cx="252.65837162108033" cy="121.18279563334673" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<circle cx="297.8671292460793" cy="138.12408531944808" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<text x="302.9" y="141.6" class="tiny" text-anchor="start" >Rajasthan</text>
-<circle cx="100.61168359048655" cy="138.22772384302294" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="127.80186889373542" cy="140.71130024331904" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="187.14966554632846" cy="143.90233253575457" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="160.87521808707135" cy="152.13931462092364" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="294.24717670814397" cy="154.5182649126394" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<circle cx="224.53189899198594" cy="156.81356409527672" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<circle cx="96.26474690427209" cy="169.0484358494599" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<text x="101.3" y="172.5" class="tiny" text-anchor="start" >Chhattisgarh</text>
-<circle cx="222.69704063832137" cy="177.20193210657985" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<text x="227.7" y="180.7" class="tiny" text-anchor="start" >Uttar P.</text>
-<circle cx="203.9771653467155" cy="185.3215711478886" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<text x="209.0" y="188.8" class="tiny" text-anchor="start" >Assam</text>
-<circle cx="231.72889270516626" cy="202.44820837492387" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<text x="236.7" y="205.9" class="tiny" text-anchor="start" >J&amp;K</text>
+<text x="89.8" y="236.0" class="note faint num" text-anchor="middle" >10</text>
+<text x="145.7" y="236.0" class="note faint num" text-anchor="middle" >20</text>
+<text x="201.5" y="236.0" class="note faint num" text-anchor="middle" >30</text>
+<text x="257.4" y="236.0" class="note faint num" text-anchor="middle" >40</text>
+<line x1="175.62264150943398" y1="156.2646613949513" x2="283.3207547169811" y2="156.2646613949513" stroke="#2b5d8a" stroke-width="1.6"/>
+<text x="288.3" y="160.3" class="note num acc" text-anchor="start" >9.3%</text>
+<line x1="36.0" y1="101.92324070387865" x2="171.62264150943398" y2="101.92324070387865" stroke="#666" stroke-width="1.6"/>
+<text x="36.0" y="96.9" class="note num" text-anchor="start" >25.8%</text>
+<circle cx="120.7501600297627" cy="42.318773208948926" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<text x="125.8" y="45.8" class="tiny" text-anchor="start" >Andhra P.</text>
+<circle cx="58.410487754364524" cy="45.3476617049059" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<text x="63.4" y="48.8" class="tiny" text-anchor="start" >Goa</text>
+<circle cx="84.63041797761178" cy="70.22338169554948" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="68.72615577046851" cy="70.88401848166893" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="119.95772264722477" cy="86.62929948843302" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="139.10691916199522" cy="89.5977735824446" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="200.0567424217941" cy="100.5814790592469" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<text x="205.1" y="104.1" class="tiny" text-anchor="start" >Punjab</text>
+<circle cx="37.861733760897074" cy="109.17601371296149" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="129.1943496468154" cy="113.27215555638921" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="259.09469321923785" cy="120.15744181198447" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<text x="264.1" y="123.7" class="tiny" text-anchor="start" >Odisha</text>
+<circle cx="219.6533343952569" cy="121.18279563334673" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<circle cx="258.03812860516166" cy="138.12408531944808" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<text x="263.0" y="141.6" class="tiny" text-anchor="start" >Rajasthan</text>
+<circle cx="90.55708984097915" cy="138.22772384302294" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="113.64309623053006" cy="140.71130024331904" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="164.03273489782606" cy="143.90233253575457" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="141.7242417720417" cy="152.13931462092364" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="254.9645839974807" cy="154.5182649126394" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<circle cx="195.7723670686673" cy="156.81356409527672" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<circle cx="86.86629454136309" cy="169.0484358494599" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<text x="91.9" y="172.5" class="tiny" text-anchor="start" >Chhattisgarh</text>
+<circle cx="194.21446846649928" cy="177.20193210657985" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<text x="199.2" y="180.7" class="tiny" text-anchor="start" >Uttar P.</text>
+<circle cx="178.32023472834337" cy="185.3215711478886" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<text x="173.3" y="188.8" class="tiny" text-anchor="end" >Assam</text>
+<circle cx="201.88302210816005" cy="202.44820837492387" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<text x="206.9" y="205.9" class="tiny" text-anchor="start" >J&amp;K</text>
 </svg></div>
 <div><svg viewBox="0 0 340 250" role="img" aria-label="b. All residents">
 <text x="0.0" y="10.0" class="lab it" text-anchor="start" >b. All residents</text>
@@ -476,46 +477,46 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <text x="29.0" y="125.0" class="note faint num" text-anchor="end" >20</text>
 <line x1="34" y1="55.0" x2="330" y2="55.0" stroke="#d9d9d9" stroke-width="0.6"/>
 <text x="29.0" y="59.0" class="note faint num" text-anchor="end" >40</text>
-<line x1="198.44444444444446" y1="22" x2="198.44444444444446" y2="220" stroke="#111" stroke-width="0.8" stroke-dasharray="3 3"/>
-<text x="202.4" y="30.0" class="note" text-anchor="start" >25% construction</text>
+<line x1="173.62264150943398" y1="22" x2="173.62264150943398" y2="220" stroke="#111" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="177.6" y="30.0" class="note" text-anchor="start" >25% construction</text>
 <text x="34.0" y="236.0" class="note faint num" text-anchor="middle" >0</text>
-<text x="99.8" y="236.0" class="note faint num" text-anchor="middle" >10</text>
-<text x="165.6" y="236.0" class="note faint num" text-anchor="middle" >20</text>
-<text x="231.3" y="236.0" class="note faint num" text-anchor="middle" >30</text>
-<text x="297.1" y="236.0" class="note faint num" text-anchor="middle" >40</text>
-<line x1="200.44444444444446" y1="126.2016463557096" x2="328.0" y2="126.2016463557096" stroke="#2b5d8a" stroke-width="1.6"/>
-<text x="202.4" y="121.2" class="note num acc" text-anchor="start" >18.4%</text>
-<line x1="36.0" y1="88.78262636522788" x2="196.44444444444446" y2="88.78262636522788" stroke="#666" stroke-width="1.6"/>
-<text x="38.0" y="83.8" class="note num " text-anchor="start" >29.8%</text>
-<circle cx="136.1724107017205" cy="45.927353168443034" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="62.75013002180711" cy="74.46908080327876" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="93.63138117363165" cy="46.077721795175705" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="74.89969457410734" cy="60.18753764655244" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="135.23909556228693" cy="69.3479538955308" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="157.79259367968325" cy="72.12477053252445" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="229.5779410745575" cy="89.20828676362723" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<circle cx="38.54826420727878" cy="108.69228834686614" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="146.11778958402704" cy="80.19234331719858" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="299.1115275693246" cy="109.88397128503351" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<circle cx="252.65837162108033" cy="87.63185263063363" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<circle cx="297.8671292460793" cy="102.79446746815309" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<circle cx="100.61168359048655" cy="112.77899119980037" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="127.80186889373542" cy="130.60935013647395" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="187.14966554632846" cy="130.57811856157778" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="160.87521808707135" cy="143.6344369141246" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="294.24717670814397" cy="138.40525274270368" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<circle cx="224.53189899198594" cy="112.5222939706133" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<circle cx="96.26474690427209" cy="146.27690204187724" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
-<circle cx="222.69704063832137" cy="143.82494200870502" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<circle cx="203.9771653467155" cy="177.27726984286932" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
-<circle cx="231.72889270516626" cy="146.31814645557267" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<text x="89.8" y="236.0" class="note faint num" text-anchor="middle" >10</text>
+<text x="145.7" y="236.0" class="note faint num" text-anchor="middle" >20</text>
+<text x="201.5" y="236.0" class="note faint num" text-anchor="middle" >30</text>
+<text x="257.4" y="236.0" class="note faint num" text-anchor="middle" >40</text>
+<line x1="175.62264150943398" y1="126.2016463557096" x2="283.3207547169811" y2="126.2016463557096" stroke="#2b5d8a" stroke-width="1.6"/>
+<text x="288.3" y="130.2" class="note num acc" text-anchor="start" >18.4%</text>
+<line x1="36.0" y1="88.78262636522788" x2="171.62264150943398" y2="88.78262636522788" stroke="#666" stroke-width="1.6"/>
+<text x="36.0" y="83.8" class="note num" text-anchor="start" >29.8%</text>
+<circle cx="120.7501600297627" cy="45.927353168443034" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="58.410487754364524" cy="74.46908080327876" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="84.63041797761178" cy="46.077721795175705" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="68.72615577046851" cy="60.18753764655244" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="119.95772264722477" cy="69.3479538955308" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="139.10691916199522" cy="72.12477053252445" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="200.0567424217941" cy="89.20828676362723" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<circle cx="37.861733760897074" cy="108.69228834686614" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="129.1943496468154" cy="80.19234331719858" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="259.09469321923785" cy="109.88397128503351" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<circle cx="219.6533343952569" cy="87.63185263063363" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<circle cx="258.03812860516166" cy="102.79446746815309" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<circle cx="90.55708984097915" cy="112.77899119980037" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="113.64309623053006" cy="130.60935013647395" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="164.03273489782606" cy="130.57811856157778" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="141.7242417720417" cy="143.6344369141246" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="254.9645839974807" cy="138.40525274270368" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<circle cx="195.7723670686673" cy="112.5222939706133" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<circle cx="86.86629454136309" cy="146.27690204187724" r="3.2" fill="#fff" stroke="#666" stroke-width="1"/>
+<circle cx="194.21446846649928" cy="143.82494200870502" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<circle cx="178.32023472834337" cy="177.27726984286932" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
+<circle cx="201.88302210816005" cy="146.31814645557267" r="3.2" fill="#2b5d8a" stroke="#2b5d8a" stroke-width="1"/>
 </svg></div>
 </div>
-<p class="src">Source: National Sample Survey, 2004–05 and 2011–12 employment rounds. ledger\growth_incidence\state_growth_composition.csv (record A83). Pattern, not cause.</p>
+<p class="src">Source: National Sample Survey, 2004–05 and 2011–12 employment rounds. Record A83. Pattern, not cause.</p>
 <figcaption>Figure 5.</figcaption>
 </figure>
 
-<table>
+<div class="tw"><table>
 <thead><tr><th>Real spending growth per person, 2004–05 to 2011–12</th><th class="n">Construction ≥25% of wage growth</th><th class="n">Below 25%</th><th>Evidence</th></tr></thead>
 <tbody>
 <tr><td>Poorest 40% within each state</td><td class="n">9.3%</td><td class="n">25.8%</td><td class="e">pattern</td></tr>
@@ -523,7 +524,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <tr><td>Poorest 40%, states unweighted</td><td class="n">11.0%</td><td class="n">24.7%</td><td class="e">pattern</td></tr>
 <tr><td>States (n)</td><td class="n">9</td><td class="n">13</td><td></td></tr>
 </tbody>
-</table>
+</table></div>
 <p class="tnote">Baseline: 2004–05. Population-weighted unless stated. Uttar Pradesh is 180 million of the construction-led group, but the gap survives without weights.</p>
 
 <p>I went into this ready to write that construction-led growth is bad for the poor. Panel b stopped me. Everyone in those states did worse, not just the poor.</p>
@@ -537,7 +538,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <h2>What we can say causally</h2>
 <p>These rest on a real comparison: a cutoff, a staged rollout, a weather shock, a trial. The record counts 13 causal results, but they come from seven studies: six of our own, plus a re-read of a published cash trial. Six of the 13 are the same village-road study applied to different outcomes. The table shows each of our studies once (the road study twice), plus a published trial we plan to reproduce.</p>
 
-<table>
+<div class="tw"><table>
 <thead><tr><th>Lever</th><th>Outcome</th><th class="n">Effect [95% range]</th><th>How we know</th><th>Evidence</th></tr></thead>
 <tbody>
 <tr><td>Maternity cash plus rural health mission (2005)</td><td>Births in public facilities</td><td class="n">+16.5 pts [8.9, 24.2]</td><td>staged rollout</td><td class="e">ours, original</td></tr>
@@ -546,22 +547,22 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <tr><td>Rural jobs guarantee (NREGA), one to two extra years</td><td>Share of workers in farm labour</td><td class="n">+1.0 pts [0.4, 1.6]</td><td>staged rollout</td><td class="e">ours, original; fragile on re-check</td></tr>
 <tr><td>Monsoon, 10% more rain</td><td>Farm output per hectare</td><td class="n">+1.7% [1.0, 2.3]</td><td>rainfall shock</td><td class="e">ours, original</td></tr>
 <tr><td>Free LPG scheme (Ujjwala), 10 pts more eligible</td><td>Households using LPG</td><td class="n">+0.6 pts [−0.7, 1.9]</td><td>eligibility share</td><td class="e">ours, original; no effect found</td></tr>
-<tr><td>Uttarakhand 2003 tax package</td><td>Jobs at site per 1,000 people</td><td class="n">+51</td><td>state border</td><td class="e">ours, original</td></tr>
-<tr><td>Andhra Pradesh smartcards for welfare payments</td><td>Earnings of poor households</td><td class="n">+13%</td><td>randomised trial</td><td class="e">published; reproduction planned</td></tr>
+<tr><td>Uttarakhand 2003 tax package</td><td>Jobs at site per 1,000 people</td><td class="n">+51</td><td>state border</td><td class="e">ours, original; provisional, one border segment differed before the policy</td></tr>
+<tr><td>Andhra Pradesh smartcards for welfare payments</td><td>Earnings of poor households</td><td class="n">+14%</td><td>randomised trial</td><td class="e">published; reproduction planned</td></tr>
 </tbody>
-</table>
-<p class="tnote">Source: ledger\levers.csv, records A75, A51, A71, A52, A64, A56, A28; Muralidharan, Niehaus and Sukhtankar (2023), Econometrica. The tax package raised jobs, but local spending gains below 13% can’t be ruled out. Every one of our own results is a place average; none yet splits the poorest 40, middle 40 and top 20.</p>
+</table></div>
+<p class="tnote">Source: the project’s effects table, records A75, A51, A71, A52, A64, A56, A28; Muralidharan, Niehaus and Sukhtankar (2023), Econometrica. The tax package brought jobs, but on its eastern stretch the two sides of the border already differed before 2003, so we treat it as provisional; it cost about ₹45,415 crore in income-tax breaks alone (Uttarakhand and Himachal, nominal, observed years), and local spending gains below 13% can’t be ruled out. On roads, Asher and Novosad (2020), using the same cutoff, find the farm share of workers fell 9.2 points; our own estimates run from a 12-point fall (too imprecise to call) to a 5-point drop in off-farm work, so the off-farm effect is unsettled. The jobs guarantee covered every district by 2008, so it compares one to two extra years only. Every one of our own results is a place average; none yet splits the poorest 40, middle 40 and top 20.</p>
 
 <h2>Why this frustrates me</h2>
 <p>Look, India is an extremely frustrating country if you look at growth across the Global South and the world. Having now studied policy closely enough to see cause and effect for most of the schemes aimed at the country’s poorest districts, it frustrates me how little actual, measurable change follows when a policy is implemented. We celebrate policies in India for absolutely nothing, is what I’ve realised.</p>
 <p>It’s extremely easy to promise growth. You want to improve employment? First, improve education. To improve education, give a free subsidy for girl-child education, or more benefits for joining a government school. This is extremely linear thinking, and it shows how little statistics there is in Indian policymaking, because the things we instantly write off as direct results often don’t show those results when you actually compare the numbers.</p>
-<p>Take what we found this week. Roads should help people find better work and push their wages up, because they connect villages to markets. A new village road didn’t measurably cut poverty, raise spending, move people into off-farm work or raise literacy, and remote villages that got one became more dependent on farming, not less. Getting mothers to give birth in hospitals has to help newborns survive. The maternity and rural health package moved 16.5 points more births into public facilities, but a gain in newborn survival hasn’t shown up in the numbers. A rural jobs guarantee should pull people off the farm; districts that got it earlier ended up with slightly more farm labourers. Free gas connections should mean families cook with gas; the connections spread, but the refills, which cost money each time, didn’t follow.</p>
+<p>Take what we found this week. Roads should help people find better work and push their wages up, because they connect villages to markets. In our data a new village road didn’t measurably cut poverty, raise spending or raise literacy, and remote villages that got one became more dependent on farming, not less. The best published study on the same roads does find people leaving farm work, so even that isn’t settled, but nobody finds the income gain. Getting mothers to give birth in hospitals has to help newborns survive. The maternity and rural health package moved 16.5 points more births into public facilities, but a gain in newborn survival hasn’t shown up in the numbers. A rural jobs guarantee should pull people off the farm; districts that got it earlier ended up with slightly more farm labourers. Free gas connections should mean families cook with gas; the connections spread, but the refills, which cost money each time, didn’t follow.</p>
 <p>You slowly realise that in India these common-sense levers don’t show the results they should. That’s extremely disappointing from a policy point of view, and it’s exactly why a project like this, and this much ambition, matters.</p>
 
 <h2>What broke</h2>
 <p>Most of what we tried didn’t work, and I’d rather show you than have you find it. The biggest set: four tests asking whether a local business shock (a highway, a tariff cut, the end of garment quotas, a migration boom) raised incomes of people living nearby.</p>
 
-<table>
+<div class="tw"><table>
 <thead><tr><th>Test</th><th>What happened</th><th>Where it leaves us</th></tr></thead>
 <tbody>
 <tr><td>Golden Quadrilateral highway, 478,000 places</td><td>Places on the comparison highway grew just as fast; +4.6% jobs near the highway, too close to zero to call</td><td class="e">no clean answer yet; still rules out more than 12% extra jobs</td></tr>
@@ -569,7 +570,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <tr><td>2005 end of garment quotas, 619 districts</td><td>Garment jobs really did rise; the income estimate is too imprecise to read</td><td class="e">real effect, needs more data</td></tr>
 <tr><td>Migrant networks and the 2004–08 boom</td><td>Old networks didn’t predict who left in the boom. The district-to-district links we needed weren’t in the standard public Census tables we examined</td><td class="e">no clean answer yet</td></tr>
 </tbody>
-</table>
+</table></div>
 <p class="tnote">Source: records A84 to A87. None of these is evidence that business shocks don’t raise incomes, and we don’t claim it.</p>
 
 <p>The other failures were about how we worked. Early on we built 24 versions of a ranking model, about 80 files of process and an audit loop that rebuilt instead of finishing. We picked tests around whatever data was reachable, and at one point ran eight tests on one farm-and-rain angle. Each mistake is now a written rule the project runs on, sixteen of them, and the most useful one is the simplest: a test that can’t give a clean answer is not evidence against the idea.</p>
@@ -600,7 +601,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <li><strong>Growth that needs fewer workers.</strong> Some Indian growth already looks like the future: output rising fast with few new jobs. We’ll find districts and industries where that happened and measure what it did for poor households nearby, compared with growth that hired heavily. It is the closest thing we have to a preview of growth driven by machines, and it’s the stage of the map I care about most.</li>
 </ol>
 
-<p class="ps">P.S. 3 days of 12-hour shifts, a diagnosed carpal tunnel and multiple coffees later!</p>
+<p class="ps">P.S. 5 days of 12-hour shifts, a diagnosed carpal tunnel and multiple coffees later!</p>
 
 <hr>
 
@@ -641,8 +642,8 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 
 <section class="apx">
 <h2>Appendix: every result we have produced</h2>
-<p class="tnote">All 88 of our own ledger rows, A01 to A88, as recorded on 17 December. Label is the evidence class: causal rows can support a conclusion, leads and description cannot. Published studies (B01 to B72) are in ledger\ledger_v1.csv.</p>
-<table>
+<p class="tnote">All 88 of our own ledger rows, A01 to A88, as recorded on 17 December. Label is the evidence class: causal rows can support a conclusion, leads and description cannot. Published studies (B01 to B72) are in the project’s evidence record.</p>
+<div class="tw"><table>
 <thead><tr><th>Row</th><th>Finding</th><th>Value</th><th>Label</th></tr></thead>
 <tbody>
 <tr><td>A01</td><td>GDP growth only loosely tracks what household surveys record; the survey mean and the bottom 40 move together</td><td>0.46 (GDP vs bottom 40); 0.81 (survey mean vs bottom 40) rank correlation</td><td class="e">association</td></tr>
@@ -661,38 +662,38 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <tr><td>A14</td><td>Bottom 40 grew faster than the mean in the new survey series</td><td>GDP 6.27; survey mean 4.68; bottom 40 10.4 % per year</td><td class="e">descriptive</td></tr>
 <tr><td>A15</td><td>Real income per person of the bottom 40 rose by about three quarters in seven years</td><td>73 % rise</td><td class="e">descriptive</td></tr>
 <tr><td>A16</td><td>Wage work carried about half the gain, mostly non-farm</td><td>52 % of gain</td><td class="e">descriptive</td></tr>
-<tr><td>A17</td><td>Remittances and other -&gt; Bottom-40 income gain: Second-largest source</td><td>17 % of gain</td><td class="e">descriptive</td></tr>
-<tr><td>A18</td><td>Non-farm business -&gt; Bottom-40 income gain</td><td>12 % of gain</td><td class="e">descriptive</td></tr>
-<tr><td>A19</td><td>Own farm -&gt; Bottom-40 income gain: Own farming was a small part of the gain</td><td>10 % of gain</td><td class="e">descriptive</td></tr>
-<tr><td>A20</td><td>Public transfers (NREGA 4.6) -&gt; Bottom-40 income gain: Schemes were the smallest source</td><td>8 % of gain</td><td class="e">descriptive</td></tr>
+<tr><td>A17</td><td>Remittances and other → Bottom-40 income gain: Second-largest source</td><td>17 % of gain</td><td class="e">descriptive</td></tr>
+<tr><td>A18</td><td>Non-farm business → Bottom-40 income gain</td><td>12 % of gain</td><td class="e">descriptive</td></tr>
+<tr><td>A19</td><td>Own farm → Bottom-40 income gain: Own farming was a small part of the gain</td><td>10 % of gain</td><td class="e">descriptive</td></tr>
+<tr><td>A20</td><td>Public transfers (NREGA 4.6) → Bottom-40 income gain: Schemes were the smallest source</td><td>8 % of gain</td><td class="e">descriptive</td></tr>
 <tr><td>A21</td><td>About 22 paise of each extra rupee of non-farm earnings shows up as consumption</td><td>0.222 rupees per rupee</td><td class="e">association</td></tr>
 <tr><td>A22</td><td>Casual wages may help predict which states’ bottom 40 gained, but the test missed its pre-set bar</td><td>-10.1 % change in held-out error</td><td class="e">association</td></tr>
 <tr><td>A23</td><td>Bottom-40 consumption rose far faster than casual wages in one year; wages cannot explain it</td><td>10.7 vs 0.9 % real growth</td><td class="e">descriptive</td></tr>
 <tr><td>A24</td><td>Inside India the two measures separate enough to test (unlike across countries, 0.89)</td><td>0.73 pooled (0.52 in 2004-11; 0.65 in 2011-22) correlation</td><td class="e">descriptive</td></tr>
 <tr><td>A25</td><td>Eligibility raised road completion; workers appear to shift out of farming, imprecisely</td><td>+15.4 (road); -12 (farm share) pp</td><td class="e">causal</td></tr>
 <tr><td>A26</td><td>No detectable effect of roads on women’s non-farm work; gains above about 3-4 pp ruled out</td><td>-2.7 pp</td><td class="e">causal</td></tr>
-<tr><td>A27</td><td>Village bus service -&gt; Women in non-farm work: No detectable link</td><td>+0.6 pp</td><td class="e">association</td></tr>
+<tr><td>A27</td><td>Village bus service → Women in non-farm work: No detectable link</td><td>+0.6 pp</td><td class="e">association</td></tr>
 <tr><td>A28</td><td>Paying industry to come created lasting jobs at the site, but no gain for residents shows in the credible segment</td><td>+21 manufacturing, +51 all jobs per 1,000; residents -6 pp; consumption +3%</td><td class="e">causal (spatial RD)</td></tr>
-<tr><td>A29</td><td>The jobs gap between lagging districts and the rest widened</td><td>-36.9 -&gt; -52.2 jobs per 1,000 gap</td><td class="e">descriptive</td></tr>
+<tr><td>A29</td><td>The jobs gap between lagging districts and the rest widened</td><td>-36.9 → -52.2 jobs per 1,000 gap</td><td class="e">descriptive</td></tr>
 <tr><td>A30</td><td>No extra improvement on any survey outcome; a gain of 5 pp in institutional births is ruled out</td><td>+0.4 pp</td><td class="e">association</td></tr>
 <tr><td>A31</td><td>Company CSR spending: CSR money follows firms, not need</td><td>58 vs 396 rupees per person per year, most- vs least-stunted fifth</td><td class="e">descriptive</td></tr>
 <tr><td>A32</td><td>Royalty money reaches lagging districts but shows no health gain</td><td>+0.2 pp, top decile vs rest</td><td class="e">association</td></tr>
 <tr><td>A33</td><td>Rules out only very large effects; cannot say whether toilets explain most of the fall or none</td><td>-0.025 pp stunting per pp toilets</td><td class="e">association</td></tr>
 <tr><td>A34</td><td>Cash alone: no clear effect on height or stunting. This is the number our withdrawn first ranking misread as a 6-point stunting cut</td><td>+0.06 SD height (SE 0.05); +0.3 pp stunting (SE about 2 pp)</td><td class="e">causal (RCT)</td></tr>
-<tr><td>A35</td><td>District rural consumption per person -&gt; Stunting: Richer districts have much less stunting</td><td>-2.1 pp per 10% higher consumption</td><td class="e">association</td></tr>
+<tr><td>A35</td><td>District rural consumption per person → Stunting: Richer districts have much less stunting</td><td>-2.1 pp per 10% higher consumption</td><td class="e">association</td></tr>
 <tr><td>A36</td><td>Three quarters of the income gradient runs through mothers, homes and health services, mothers most of all</td><td>mothers 42; home 16; health services 13; diet 4; air 0; unexplained 26 % of gradient</td><td class="e">association (decomposition)</td></tr>
 <tr><td>A37</td><td>Tribal districts lag their own state; economy, mothers and health services account for it, toilets for none</td><td>+4.5 pp gap; economy 37, mothers 19, health services 18, sanitation 0 % of gap</td><td class="e">association</td></tr>
 <tr><td>A38</td><td>High-stunting states caught up: about 3 pp more decline per 10 pp higher baseline</td><td>-0.29 slope</td><td class="e">descriptive</td></tr>
 <tr><td>A39</td><td>Wealth is linked to weight most, height next, haemoglobin least; controls roughly halve every gradient</td><td>0.160 / 0.130 / 0.069 SD; infant death -14.5% of mean</td><td class="e">association</td></tr>
 <tr><td>A40</td><td>Mother’s blood count is the strongest correlate, about four times wealth; yet most child anaemia is explained by neither</td><td>+0.190 vs +0.051 g/dl</td><td class="e">association</td></tr>
-<tr><td>A41</td><td>Lagging districts vs the rest -&gt; Electricity: The one gap that truly closed</td><td>90 % of gap closed</td><td class="e">descriptive</td></tr>
-<tr><td>A42</td><td>Lagging districts vs the rest -&gt; Clean cooking fuel use: No catch-up at all</td><td>0 % of gap closed</td><td class="e">descriptive</td></tr>
-<tr><td>A43</td><td>Lagging districts vs the rest -&gt; Women’s schooling (10+ years); women underweight: The mother-side gaps widened</td><td>-8 (schooling); -12 (underweight) % of gap closed (negative = widened)</td><td class="e">descriptive</td></tr>
-<tr><td>A44</td><td>The national gap narrowed only because whole poor states improved; within states it did not close</td><td>5.4 -&gt; 6.0 pp gap</td><td class="e">descriptive</td></tr>
-<tr><td>A45</td><td>Most of the apparent economic catch-up in night lights is new electricity connections</td><td>0.25 -&gt; 0.10 log points after controlling for electrification</td><td class="e">descriptive</td></tr>
-<tr><td>A46</td><td>Leakage has fallen over two decades but is still large</td><td>54 -&gt; 42 -&gt; about 28 % leaked (2004-05, 2011-12, 2022-23)</td><td class="e">literature</td></tr>
-<tr><td>A47</td><td>Well-meant bans and rights -&gt; Outcome reversed: Two causal Indian cases of policy backfire</td><td>child work +1.7; female infant mortality +2.3 to 3.2 pp</td><td class="e">literature (causal studies)</td></tr>
-<tr><td>A48</td><td>The asset-poor share halved 1992-&gt;2005 and fell again to 2015</td><td>37.2 -&gt; 27.9 -&gt; 18.7 -&gt; 6.6 (rural 44.3 -&gt; 24.6 -&gt; 9.2) % of people</td><td class="e">descriptive</td></tr>
+<tr><td>A41</td><td>Lagging districts vs the rest → Electricity: The one gap that truly closed</td><td>90 % of gap closed</td><td class="e">descriptive</td></tr>
+<tr><td>A42</td><td>Lagging districts vs the rest → Clean cooking fuel use: No catch-up at all</td><td>0 % of gap closed</td><td class="e">descriptive</td></tr>
+<tr><td>A43</td><td>Lagging districts vs the rest → Women’s schooling (10+ years); women underweight: The mother-side gaps widened</td><td>-8 (schooling); -12 (underweight) % of gap closed (negative = widened)</td><td class="e">descriptive</td></tr>
+<tr><td>A44</td><td>The national gap narrowed only because whole poor states improved; within states it did not close</td><td>5.4 → 6.0 pp gap</td><td class="e">descriptive</td></tr>
+<tr><td>A45</td><td>Most of the apparent economic catch-up in night lights is new electricity connections</td><td>0.25 → 0.10 log points after controlling for electrification</td><td class="e">descriptive</td></tr>
+<tr><td>A46</td><td>Leakage has fallen over two decades but is still large</td><td>54 → 42 → about 28 % leaked (2004-05, 2011-12, 2022-23)</td><td class="e">literature</td></tr>
+<tr><td>A47</td><td>Well-meant bans and rights → Outcome reversed: Two causal Indian cases of policy backfire</td><td>child work +1.7; female infant mortality +2.3 to 3.2 pp</td><td class="e">literature (causal studies)</td></tr>
+<tr><td>A48</td><td>The asset-poor share halved 1992→2005 and fell again to 2015</td><td>37.2 → 27.9 → 18.7 → 6.6 (rural 44.3 → 24.6 → 9.2) % of people</td><td class="e">descriptive</td></tr>
 <tr><td>A49</td><td>Asset gains in 1992-2005 ran at roughly half to the same pace as 2005-2015, when the consumption survey itself shows growth</td><td>0.47 to 1.18 across four measures (ratio)</td><td class="e">descriptive</td></tr>
 <tr><td>A50</td><td>3 of 4 source families (national accounts, assets, wages) show a gain; only the NSS consumption survey is flat. By the agreed rule the bottom 40% gained, more slowly than after 2005</td><td>3 of 4 sources</td><td class="e">descriptive synthesis</td></tr>
 <tr><td>A51</td><td>A new road did not measurably cut village poverty or raise consumption within about four years; it shifted households toward manual wage labour</td><td>poverty +0.6 pp; consumption +1.6%; manual labour +9.8 pp</td><td class="e">causal</td></tr>
@@ -701,7 +702,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <tr><td>A54</td><td>ADP districts gained more in raw terms (toilets +29 vs +20 pp) but no more than equally deprived districts in the same state; toilets gained less. Pre-trend gate failed (ADP night lights grew faster 2012-17), so lead only</td><td>toilet -2.45 pp; electricity -0.07 pp; LPG -0.31 pp</td><td class="e">association</td></tr>
 <tr><td>A55</td><td>Districts further behind in 2015-16 closed more of the gap by 2019-21: about half for toilets and seven tenths for electricity, but only a quarter for LPG. National: toilet 60.2 to 80.6, electricity 88.0 to 96.8, LPG 39.8 to 55.1</td><td>catch-up toilet 0.483; electricity 0.712; LPG 0.234 pp closed per pp of 2015-16 gap</td><td class="e">association</td></tr>
 <tr><td>A56</td><td>Districts with more SECC-eligible poor households did not gain more LPG than same-state districts with the same starting LPG; national LPG rose 39.8% to 55.1% as broad catch-up. Pre-trend and placebo-durable gates passed</td><td>LPG +0.62 pp per 10 pp dose; clean fuel +0.86 pp; raw (no baseline control) +2.53 pp</td><td class="e">causal</td></tr>
-<tr><td>A57</td><td>SC/ST-heavy and kutcha-heavy districts gained less LPG than equal-baseline districts, but also less fridge/TV and faster lights growth 2012-15, so the gap reflects a different path, not PMUY</td><td>LPG -0.79 pp (SC/ST) and -2.01 pp (kutcha) per 10 pp dose</td><td class="e">association</td></tr>
+<tr><td>A57</td><td>SC/ST-heavy and kutcha (non-permanent)-heavy districts gained less LPG than equal-baseline districts, but also less fridge/TV and faster lights growth 2012-15, so the gap reflects a different path, not PMUY (free LPG scheme)</td><td>LPG -0.79 pp (SC/ST) and -2.01 pp (kutcha (non-permanent)) per 10 pp dose</td><td class="e">association</td></tr>
 <tr><td>A58</td><td>Connections tracked the LPG gap, not SECC labour intensity: weak first stage on SECC dose (F 4.2); strong on baseline LPG. So A56 shows no gain from SECC eligibility beyond the LPG gap, not that Ujjwala did nothing</td><td>+2.5 connections per 100 hh per 10 pp SECC dose; -7.4 per 10 pp higher 2015-16 LPG</td><td class="e">association</td></tr>
 <tr><td>A59</td><td>At most about 1 in 3 connections became main-fuel LPG use by 2019-21 (connections 44 per 100 hh vs +15 pp use). IV conversion not identified</td><td>IV +2.4 pp LPG per 10 connections per 100 hh; OLS -2.0; refills 4.86 per customer per year FY25-26</td><td class="e">association</td></tr>
 <tr><td>A60</td><td>Districts whose inherited industry mix implied faster non-farm job growth did not move workers out of farm labour; the shock did not even predict actual job growth (F 1.6), so this is not evidence that non-farm demand does nothing</td><td>+0.24 pp farm-labourer share per +10 pp predicted job growth; non-farm share -0.41 pp</td><td class="e">association</td></tr>
@@ -724,17 +725,17 @@ hr{border:0;border-top:1px solid var(--rule);margin:56px 0}
 <tr><td>A77</td><td>Skilled attendance at birth rose 18.8 pp more in targeted states, matching the facility shift</td><td>+18.8 pp</td><td class="e">lead only</td></tr>
 <tr><td>A78</td><td>Phase-1 districts closed about 4-5 pp of their vaccination gap, with flat pre-trends, but only for children born 2016-19 and not for the 2013-14 cohorts the 2015 catch-up targeted</td><td>DPT3 +4.5 pp; measles 1 +4.6 pp; DPT1 +4.4 pp</td><td class="e">lead only</td></tr>
 <tr><td>A79</td><td>Most of the bottom 40%’s real income gain in 2005-12 came from market non-farm wages (55.3%) and remittances (14.3%); direct NREGA income was 6.2% and all agriculture 5.9%</td><td>55.3% / 14.3% / 6.2% / 5.9% of the income gain</td><td class="e">association</td></tr>
-<tr><td>A80</td><td>The SBM-G MIS records toilets for about 95% of 2011 rural households in nearly every district, but this does not track where NFHS measured toilet gains (F 3.4); it is a stock, not a build count</td><td>159.9m recorded vs 168.8m rural households; first stage +5.3 pp per unit (F 3.4)</td><td class="e">lead only</td></tr>
+<tr><td>A80</td><td>The Swachh Bharat rural records records toilets for about 95% of 2011 rural households in nearly every district, but this does not track where NFHS measured toilet gains (F 3.4); it is a stock, not a build count</td><td>159.9m recorded vs 168.8m rural households; first stage +5.3 pp per unit (F 3.4)</td><td class="e">lead only</td></tr>
 <tr><td>A81</td><td>Early NREGA districts got about 2 extra public-works days per rural adult per year (F 12.4); no detectable gain in consumption, bottom-40 membership, casual wages or farm-labour share by 2007-08</td><td>bottom-40 MPCE -2.1%; mean MPCE -3.2%; share in bottom 40 +1.1 pp; casual wage +1.0%; farm-labour workdays -1.0 pp</td><td class="e">lead only</td></tr>
-<tr><td>A82</td><td>Bottom-40 real income rose 39% (Rs 3,312 per person a year incl. PDS subsidy); two thirds came from non-farm work and one fifth from transfers; own-farm income fell. Construction was 42% of the bottom-40 wage gain</td><td>non-farm wages 39%; remittances 17%; salaries 13%; PDS 8%; business 8%; NREGA 7%; other benefits 5%; farm wages 3%; own farm -3%</td><td class="e">accounting</td></tr>
+<tr><td>A82</td><td>Bottom-40 real income rose 39% (₹3,312 per person a year incl. PDS subsidy); two thirds came from non-farm work and one fifth from transfers; own-farm income fell. Construction was 42% of the bottom-40 wage gain</td><td>non-farm wages 39%; remittances 17%; salaries 13%; PDS 8%; business 8%; NREGA 7%; other benefits 5%; farm wages 3%; own farm -3%</td><td class="e">accounting</td></tr>
 <tr><td>A83</td><td>States whose labour-income growth was construction-heavy raised bottom-40 consumption far less (+9% vs +26%); manufacturing- and trade-heavy growth went with faster bottom-40 gains</td><td>corr -0.47 (construction), +0.31 (manufacturing), +0.35 (trade/transport/hotels); +9.3% vs +25.8%</td><td class="e">association</td></tr>
 <tr><td>A84</td><td>Places next to the upgraded GQ did not gain measurably more jobs than places 50-150 km away in the same district; places near the not-yet-upgraded NS-EW corridor grew faster during the upgrade. At district level corridor districts grew faster (GQ +42%, NS-EW +34%), but the upgrade cannot be separated from corridor location</td><td>jobs 1998-2013 +4.6% (GQ 0-10 km); NS-EW +9.0%; 1998-2005 GQ +3.4% vs NS-EW +10.8%</td><td class="e">first stage failed</td></tr>
 <tr><td>A85</td><td>Districts whose industries lost more protection did not gain or lose jobs or firms relative to others in the same state. Only signal: more-exposed urban areas had 3% lower consumption and 1 pp higher poverty in 2012 (fragile). The cut was nearly uniform (SD 3.1 pp on 50 pp)</td><td>traded jobs 1990-98 +3.4%; all jobs 1990-2013 -2.1%; urban consumption -3.3% per SD more cut</td><td class="e">dose design, gate failed</td></tr>
 <tr><td>A86</td><td>Districts that made more clothes gained extra garment jobs after the quotas ended, but total jobs, firms, the non-farm share and rural consumption rose no faster than their own pre-2005 trend. Women’s non-farm work rose 0.2 pp per SD</td><td>garment jobs +0.8 per 100 jobs; all jobs +2.1% (placebo +2.8%); rural consumption +0.1%; women non-farm +0.20 pp, per SD</td><td class="e">dose design, first stage passed weakly, outcome pre-trend failed</td></tr>
 <tr><td>A87</td><td>Districts with older migration links kept sending migrants, but not noticeably more during the 2004-08 boom than in 2000-03. Abroad links point the right way (slope up 42%) but too weakly; other-state links show nothing. Domestic origin-district links do not exist in Census data</td><td>abroad +0.040 departures per year per 100 hh per pre-2000 migrant (base 0.095); other states +0.019 (base 0.124)</td><td class="e">dose design, first stage failed</td></tr>
-<tr><td>A88</td><td>Migration money is unequal overall but the domestic channel reaches the poor. Bottom 40 get 15% of remittance rupees, top 20 get 53% (ranking-sensitive: 70% for the bottom 40 when ranked without remittances). Gulf money is a top-20 channel; two thirds of the bottom 40’s remittance rupees come from other states</td><td>Rs 1,025 / 1,725 / 4,487 per household a year (b40/m40/t20); 3.5% / 4.2% / 6.1% of consumption</td><td class="e">descriptive</td></tr>
+<tr><td>A88</td><td>Migration money is unequal overall but the domestic channel reaches the poor. Bottom 40 get 15% of remittance rupees, top 20 get 53% (ranking-sensitive: 70% for the bottom 40 when ranked without remittances). Gulf money is a top-20 channel; two thirds of the bottom 40’s remittance rupees come from other states</td><td>₹1,025 / 1,725 / 4,487 per household a year (bottom 40/middle 40/top 20); 3.5% / 4.2% / 6.1% of consumption</td><td class="e">descriptive</td></tr>
 </tbody>
-</table>
+</table></div>
 </section>
 
 </main>
