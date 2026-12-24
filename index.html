@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Gains?</title>
+<meta name="description" content="Two economies can grow by exactly the same amount and leave families in very different places. We are building a way to see that before a plan is chosen.">
+<meta name="theme-color" content="#16171a">
+<meta property="og:title" content="Who Gains?">
+<meta property="og:description" content="Same growth. Different lives. Before a country picks a plan, it should know who gains.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://virdahiya.github.io/who-gains/">
+<meta property="og:image" content="https://virdahiya.github.io/who-gains/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e9eaec'/%3E%3Cpath d='M16 16V1a15 15 0 0 1 15 15zM16 16v15A15 15 0 0 1 1 16z' fill='%230b0b0c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=STIX+Two+Text&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=STIX+Two+Text&display=swap"></noscript>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<noscript><style>
+.choose, #crowd, #coins, .shares, .switch, .bench, #slabs, .pay ol, .tests, #towers, #homes, #scales, #rack, .month, .picks, .guess h4, .again, .hold { display: none !important; }
+.top { position: absolute !important; } .open { height: auto !important; min-height: 0 !important; } .words { position: static !important; padding: 100px var(--edge) 40px !important; }
+#scheme .reveal { display: block !important; }
+</style></noscript>
+</head>
+<body>
+<a class="skip" href="#problem">Skip the guessing game</a>
+<header class="top">
+  <nav aria-label="Main"><a href="#problem">Problem</a><a href="#building">Idea</a><a href="#try">Try it</a><a href="#found">Findings</a><a href="memos.html">Memos</a></nav>
+</header>
+<main>
+  <section class="open">
+    <canvas id="crowd" aria-hidden="true"></canvas>
+    <div class="words">
+      <h1>Who Gains?</h1>
+      <div aria-live="polite"><p id="ask">From 2008 to 2019, average incomes in Peru rose by 29%.</p><p id="note">The higher people stand, the more they have to live on.</p></div>
+      <noscript><p>Whose grew fastest? The poorest 40%, by 61%. The middle grew by 35% and the top 20% by 18%.</p></noscript>
+    </div>
+    <div class="choose" role="group" aria-label="Whose income grew fastest?">
+      <p class="prompt"><b id="prompt">Whose income grew fastest?</b><span id="round">1 of 3</span></p>
+      <button class="group" type="button"><span>Poorest 40%</span><b class="gain"></b></button>
+      <button class="group" type="button"><span>Middle 40%</span><b class="gain"></b></button>
+      <button class="group" type="button"><span>Top 20%</span><b class="gain"></b></button>
+      <button id="same" type="button"><span>All about the same</span></button>
+      <div class="bets" role="group" aria-label="How many dollars?"><button type="button">$1</button><button type="button">$3</button><button type="button">$6</button></div>
+      <div class="onward"><button id="next" type="button"></button><button id="again" type="button">Guess again</button><a id="why" href="#problem">See 148 countries</a></div>
+    </div>
+  </section>
+
+  <section class="part money" id="problem">
+    <h2>Picture ten people sharing an extra $100.</h2>
+    <p class="beside">So far, one country at a time. Now 148 together, in years when families had more to live on. We asked where each extra $100 of income or spending went. Shared equally, the poorest four would get $40. On average, they got $19. In Uganda it was $16.</p>
+    <div class="switch" role="group" aria-label="Show"><button type="button" data-to="0" aria-pressed="true">If shared equally</button><button type="button" data-to="1" aria-pressed="false">What we observed</button></div>
+    <canvas id="coins" role="img" aria-label="Ten stacks of coins, one for each person. The four poorest share 19 coins, the middle four share 37 and the top two share 44."></canvas>
+    <div class="shares"><div><b>$40</b><span>Poorest 4 people</span></div><div><b>$40</b><span>Middle 4 people</span></div><div><b>$20</b><span>Top 2 people</span></div></div>
+    <p class="point">Before the growth, the poorest four had about $18 of every $100. Of the extra $100, they got $19. So on average, growth barely changed the split.</p>
+    <details class="how"><summary>How we know this</summary><div>
+      <p class="kind">A pattern in household surveys. It shows where the money went, not why.</p>
+      <p>It comes from 504 stretches of years in 148 countries when the average family had more to live on. It counts what families said they earned or spent, which is not the same as all the money an economy makes. Each stretch counts by its own size, whatever the size of the country.</p>
+      <p>A second calculation, done separately, used one long stretch for each of 118 countries. It gave $20, $39 and $41. About a third of the stretches cross a change in how the survey was done. Without those, the split is $19, $38 and $43. Other ways of counting put the poorest four between $16 and $21, lowest in the stretches that ended by 2000. Each group&rsquo;s money is drawn as if its members shared it evenly. Surveys miss some of the very richest, so the top&rsquo;s part is probably larger.</p>
+    </div></details>
+  </section>
+
+  <section class="film" id="film" aria-label="The film">
+    <a class="frame" href="film/who-gains.mp4" aria-label="Watch the film, 1 minute 23, with sound"><img src="film/still.webp" alt="Franklin Roosevelt signing Social Security in 1935, with the words: So how do you test an economic plan" width="1600" height="900" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+    <div class="bill"><a href="film/who-gains.mp4"><b>Watch the film</b></a><p>1 minute 23, with sound<button class="hold" type="button">Pause the preview</button></p></div>
+  </section>
+
+  <section class="part idea" id="building">
+    <h2>What if we could see who gains before we choose?</h2>
+    <div class="lines">
+      <p>Two plans promise the same growth.</p>
+      <p>One raises your pay.</p>
+      <p>The other makes food cheaper.</p>
+      <p>Which leaves your family better off? Who does it leave behind?</p>
+    </div>
+    <p class="tale">We&rsquo;re building a model that can compare them: who pays, whose wages move, what gets cheaper, and who loses work.</p>
+    <p class="tale">A first version is running. It can follow the money through real families. We don&rsquo;t trust it yet on how jobs and prices respond. We&rsquo;re starting with India&rsquo;s poorest 40%. The aim is everyone.</p>
+    <h3 class="early" id="try">Here is an early piece of it. You decide.</h3>
+    <p class="hint">The India of 2011&ndash;12, worked out on real families. These are what-ifs, not forecasts.</p>
+    <noscript><p>This piece needs JavaScript to run.</p></noscript>
+    <div class="bench">
+      <div class="tabs" role="radiogroup" aria-label="Which plan">
+        <label><input type="radio" name="plan" value="3" checked><span>&#8377;500 to spend</span></label>
+        <label><input type="radio" name="plan" value="1"><span>A payment</span></label>
+        <label><input type="radio" name="plan" value="2"><span>Day wages</span></label>
+        <label><input type="radio" name="plan" value="0"><span>Growth</span></label>
+      </div>
+      <div class="outcome">
+        <p class="unit">Gained or given up a month, each person</p>
+        <canvas id="glasses" aria-hidden="true"></canvas>
+        <div class="result">
+          <div><b>+&#8377;28</b><i></i><span>Poorest 40%</span></div>
+          <div><b>+&#8377;58</b><i></i><span>Middle 40%</span></div>
+          <div><b>+&#8377;157</b><i></i><span>Top 20%</span></div>
+        </div>
+        <p class="parts"></p>
+      </div>
+      <div class="knobs">
+        <div hidden>
+          <p class="does">Each person in India produces 10% more. How much of it do families feel?</p>
+          <div class="switch stops" role="group" aria-label="How much of growth families feel"><button type="button" aria-pressed="false">Low</button><button type="button" aria-pressed="true">Best guess</button><button type="button" aria-pressed="false">High</button></div>
+          <p class="hint">The link we found across India&rsquo;s states fits most values between the two ends.</p>
+        </div>
+        <div hidden>
+          <p class="does">A government collects &#8377;48 a month for each person, and shares what arrives equally. You have to pick one.</p>
+          <div class="deal" role="group" aria-label="Who pays">
+            <button type="button" aria-pressed="false"><b>Everyone pays in</b><span>Those who spend more pay more. 80 of every 100 rupees arrive.</span></button>
+            <button type="button" aria-pressed="false"><b>Mostly the top 20% pays</b><span>But more goes missing. Only 58 of every 100 arrive.</span></button>
+          </div>
+          <div class="after" hidden>
+            <label class="slide"><span>Now change how much arrives <output></output></span><input type="range" min="25" max="100" value="80"></label>
+            <p class="marks"><span style="--at:44%">58 for grain</span><span style="--at:92%">94 for pensions</span></p>
+          </div>
+        </div>
+        <div hidden>
+          <p class="does">Pay goes up by 10% for people hired by the day. How much work can disappear before the poorest lose?</p>
+          <label class="slide"><span>Paid days lost <output></output></span><input type="range" min="0" max="12" value="0"></label>
+          <p class="hint">We haven&rsquo;t found anyone who has measured this for India. It also depends who counts as poorest. Here it means those who live on least. Count those who report the least income instead, and they gain little or nothing from the raise.</p>
+        </div>
+        <div>
+          <p class="does">India raises &#8377;100 for each person, every year for five years. You have to pick one way to spend it.</p>
+          <div class="deal" id="spend" role="group" aria-label="What to spend it on">
+            <button type="button" aria-pressed="false"><b>Cash for everyone</b><span>The same amount for every person. About &#8377;80 of every &#8377;100 arrives.</span></button>
+            <button type="button" aria-pressed="false"><b>Cash by ration card</b><span>For families on the ration list.</span></button>
+            <button type="button" aria-pressed="false"><b>Roads, farms and trade</b><span>Village roads, better farming, phone cover, cheaper imports.</span></button>
+            <button type="button" aria-pressed="false"><b>Help to start earning</b><span>A cow or goats to raise, training and regular visits. Plus some cash, farm research, and help in bad times.</span></button>
+          </div>
+          <div class="later" hidden>
+            <div class="switch stops" id="when" role="group" aria-label="How long after"><button type="button" aria-pressed="true">After 5 years</button><button type="button" aria-pressed="false">10 years</button><button type="button" aria-pressed="false">20 years</button></div>
+            <div class="switch stops" id="payer" role="group" aria-label="Who pays"><button type="button" aria-pressed="true">The top 20% pays</button><button type="button" aria-pressed="false">Everyone pays, by what they spend</button></div>
+          </div>
+        </div>
+        <p id="verdict" aria-live="polite"></p>
+        <p class="hint" id="range"></p>
+        <p class="hint sense">In rupees of 2011&ndash;12. Back then the poorest 40% each lived on about &#8377;830 a month, or $17. A day of casual farm work paid about &#8377;120.</p>
+      </div>
+    </div>
+    <details class="how"><summary>How this works, and why 2011&ndash;12</summary><div>
+      <p class="kind">Our own sums. The growth tab is a pattern from the past. The others are what-ifs. None is a forecast.</p>
+      <p><b>Why 2011&ndash;12?</b> Newer surveys of what Indian families spend do exist. We don&rsquo;t build with them, because we want to test ourselves against them. A few of their results have reached us by accident, and we log each time, so that test will not be perfectly clean.</p>
+      <p><b>The &#8377;500.</b> It is about &#8377;60,000 crore in all. The figures add up what each person has gained by then, after paying for it. The low and high ends come from the studies behind each part. Help to start earning means giving a poor family an animal to raise, teaching them how, and visiting every week, so they have something to live from afterwards. After 20 years, with the top 20% paying, it gives the poorest &#8377;910. That leans on India&rsquo;s own trial. If it works only as well as the average of the six countries that tried it, India among them, it is &#8377;730. A hard fall means living drops by a quarter or more. Nobody has tried it on so many homes, and what happens after year eight is mostly unmeasured. Jobs are held fixed, which probably hurts the roads most. Some people lose: homes that hire farm hands, and people who rent in towns. A second run from scratch gave the same figures.</p>
+      <p><b>We never add the tabs together, or compare one with another.</b> The &#8377;500 tab adds up everything gained over the years. The payment and day-wage tabs count money a month, as it arrives. The growth tab counts what families went on to spend.</p>
+      <p><b>Growth.</b> Between India&rsquo;s states, from 2004&ndash;05 to 2011&ndash;12, 10% more output for each person went with about 3.5% more household spending, for poor and rich alike. That is a link between states, not proof of cause. Low and high are the ends of its 95% range. In the official spending survey for all of India, the top 20% did better: about 28% more, against about 20% for the poorest. Another survey, which followed the same families, points the other way. If surveys miss part of growth, as many think, the poorest would get &#8377;42 to &#8377;66.</p>
+      <p><b>The payment.</b> We made up the two choices. They show what a trade between fairness and leaks can look like; no government offered them. Each moves 1% of what India produced. When everyone pays, each pays by what they spend, so the top 20% cover 47% of it. In the other case they cover 73%. In 2011&ndash;12 about 58 of every 100 rupees of subsidised grain reached families. About 94 of every 100 rupees of Andhra Pradesh&rsquo;s pensions did.</p>
+      <p><b>Day wages.</b> Employers pay part of the rise and customers pay the rest. A lost day counts as worth nothing to the worker, which is harsh. If a free day is worth half a wage, the poorest stop gaining at about 13 lost days, not 7. Group families by the income they report, and the poorest stop gaining at 4 lost days or fewer. This tab also groups families a little differently from the payment tab. An average can also hide a family that loses.</p>
+      <p>The $17 uses the exchange rate of the time. Things cost less in India, so it bought more than $17 would in America. The &#8377;120 is &#8377;795 of monthly basics divided by the 6.7 days of farm work it took to earn them.</p>
+    </div></details>
+  </section>
+
+  <section class="part" id="found">
+    <h2>What we&rsquo;ve learned on the way</h2>
+    <p class="beside">Two experiments by other researchers, which we ran again from their public files, and one finding of our own.</p>
+    <article class="find" id="andhra">
+      <div class="lead"><h3>A job scheme began paying on time. Where did families&rsquo; extra pay come from?</h3>
+      <p>India already guaranteed work to village families, but wages often came late or not at all. In a trial in Andhra Pradesh, they began to arrive reliably. Registered families went on to earn about &#8377;9,600 more a year.</p>
+      <p class="why"><b>Why it matters.</b> Count only the money a plan pays out, and you can miss much of what it does.</p>
+      <details class="how"><summary>How we know this</summary><div>
+        <p class="kind">An experiment by Karthik Muralidharan, Paul Niehaus and Sandip Sukhtankar, published in 2023. We re-ran it from their public files.</p>
+        <p>In 157 sub-districts, chosen in random order, the scheme&rsquo;s wages were paid through fingerprint cards. Income rose &#8377;9,579 a year (14%), with &#8377;7,607 of it from other employers. &ldquo;Roughly three-quarters&rdquo; is 72% or 79%, depending on how you count. Both figures are rough. Families&rsquo; spending had not clearly risen after two years. The survey did not reach the large employers who paid more, so we can&rsquo;t say who lost.</p>
+      </div></details></div>
+      <div class="guess" id="scheme">
+        <h4>Which do you think paid for more of the rise?</h4>
+        <canvas id="scales" aria-hidden="true"></canvas>
+        <div class="picks"><button type="button"><b>The job scheme</b><span></span></button><button type="button"><b>Other employers</b><span></span></button></div>
+        <div class="reveal" hidden tabindex="-1" aria-live="polite"><p class="told">Families ended up earning more from other employers.</p>
+        <p>With work they could count on, people could turn down low pay. That is the researchers&rsquo; best explanation. The exact share is very uncertain.</p>
+        <button class="again" type="button">Guess again</button></div></div>
+    </article>
+    <article class="find" id="kenya">
+      <div class="lead"><h3>Some homes were given cash. Better-off neighbours ended up spending more too</h3>
+      <p>In Siaya County, Kenya, donors gave poorer homes in some villages about $1,870 each. Those homes went on to spend more. So did better-off neighbours, who were given nothing.</p>
+      <p>Poorer homes in villages that got no cash barely moved: we can&rsquo;t tell their rise from zero. All these numbers are rough. The gap between the two groups given nothing could easily be much smaller.</p>
+      <p class="why"><b>Why it matters.</b> A plan can reach people it never paid. A model has to follow the money to them.</p>
+      <details class="how"><summary>How we know this</summary><div>
+        <p class="kind">An experiment by Dennis Egger and others, published in 2022. We re-ran it from their public files.</p>
+        <p>The money came from donors, not local taxes, so it shows what new money does, not what moving money around does. Dollars are adjusted for local prices. All neighbours who were given nothing, better-off and poorer together, spent $335 a year more. The poorer neighbours in that count live in villages where nobody was given cash. &ldquo;Likely&rdquo; means the 95% range.</p>
+      </div></details></div>
+      <div class="village" id="village">
+        <h4>Extra spending in a year. The higher the home, the bigger the rise.</h4>
+        <div class="switch" role="group" aria-label="Show"><button type="button" aria-pressed="true">Before the cash</button><button type="button" aria-pressed="false">After</button></div>
+        <canvas id="homes" role="img" aria-label="Three homes on blocks. The poorer home that was given cash and the better-off home that was given nothing both rise. The poorer home that was given nothing barely moves."></canvas>
+        <div class="three"><div><b>+$339</b><span>Poorer home, given cash</span><small>likely $124 to $553</small></div><div><b>+$412</b><span>Better-off neighbour, given nothing</span><small>likely $122 to $702</small></div><div><b>+$21</b><span>Poorer home, in a village given nothing</span><small>could be zero: &minus;$144 to $186</small></div></div>
+      </div>
+    </article>
+    <article class="find" id="pay-and-prices">
+      <div class="lead"><h3>In 2004, a month&rsquo;s basics cost ten days of farm work. By 2012, about seven</h3>
+      <p>Take what one poor person needs for a month. How many days must someone work, hired by the day, to buy it? Fewer is better. After 2004 those basics got dearer faster than other things. Pay rose faster still.</p>
+      <p>It rose in towns and villages alike, and it was already rising before India&rsquo;s job guarantee went nationwide in 2008. The guarantee may have helped too. We can&rsquo;t yet say how much.</p>
+      <p class="why"><b>Why it matters.</b> A raise only helps if it buys more. A model has to follow pay and prices together.</p>
+      <details class="how"><summary>How we know this</summary><div>
+        <p class="kind">Our own finding, from national surveys. It shows what happened, not what caused it.</p>
+        <p>Surveys from 1999&ndash;00 to 2011&ndash;12, holding workers&rsquo; sex, age and schooling the same. Basics means a month of what one person in the poorest 40% consumes: &#8377;795 in 2011&ndash;12. Towns use the same &#8377;795, though things cost about 22% more there, so the days shown for towns are too few. Prices for 2007&ndash;08 are filled in from official indices.</p>
+        <p>From 2004&ndash;05 to 2007&ndash;08, comparing July to March, real pay grew 2.4% a year in villages the job guarantee hadn&rsquo;t reached (likely range 1.3% to 3.4%), 4.4% in villages it had (3.7% to 5.1%), and 3.4% in towns (2.0% to 4.5%). Over full years, towns come to 4.2%. In the five slower years before, both grew less than 1% a year.</p>
+      </div></details></div>
+      <div class="work" id="work">
+        <div class="switch" role="group" aria-label="Where"><button type="button" aria-pressed="true">Farm work, in villages</button><button type="button" aria-pressed="false">Day work, in towns</button></div>
+        <p class="howmany" aria-live="polite"><b>6.7</b><span>days of work buy one person&rsquo;s basics for a month</span></p>
+        <div class="month" aria-hidden="true"></div>
+        <div class="switch years" role="group" aria-label="Year"><button type="button" aria-pressed="false">1999&ndash;00</button><button type="button" aria-pressed="false">2004&ndash;05</button><button type="button" aria-pressed="false">2007&ndash;08</button><button type="button" aria-pressed="true">2011&ndash;12</button></div>
+        <noscript><p>In villages: 10.5 days in 1999&ndash;00, 10.1 in 2004&ndash;05, 8.8 in 2007&ndash;08 and 6.7 in 2011&ndash;12. In towns: 6.4, 6.3, 5.5 and 4.8.</p></noscript>
+      </div>
+    </article>
+    <p class="more"><a href="findings.html">More findings: software against robots, what money couldn&rsquo;t buy, and who climbs</a></p>
+  </section>
+
+  <section class="part" id="ai">
+    <h2>If AI makes us twice as productive, who gets twice as rich?</h2>
+    <p class="beside">Knowing what AI can do doesn&rsquo;t tell you who gains. When work gets cheaper to do, the saving can go four ways.</p>
+    <dl class="ways">
+      <div><dt>Workers</dt><dd>if they earn more. But some may lose the work.</dd></div>
+      <div><dt>Buyers</dt><dd>if firms compete and prices fall.</dd></div>
+      <div><dt>Owners</dt><dd>if firms don&rsquo;t compete, and keep it as profit.</dd></div>
+      <div><dt>Everyone</dt><dd>if a country taxes some of it and shares it out.</dd></div>
+    </dl>
+    <p class="split">Nobody knows yet how AI&rsquo;s savings will split. And if its owners are abroad, the profit can leave the country. Here is what we can count: whose pay is in work AI can reach, and who owns enough to live on.</p>
+    <div class="ask"><h3>How much of India&rsquo;s pay is in the work AI can reach most? It depends where you draw the line.</h3>
+      <div class="switch stops line" role="group" aria-label="Where to draw the line"><button type="button" aria-pressed="true">Offices</button><button type="button" aria-pressed="false">Add shops</button><button type="button" aria-pressed="false">Add teachers, nurses</button></div></div>
+    <div class="pay">
+      <canvas id="slabs" aria-hidden="true"></canvas>
+      <div><p><b>2%</b><span>of the poorest 40%&rsquo;s pay</span></p><ol></ol></div>
+      <div><p><b>7%</b><span>of the middle 40%&rsquo;s pay</span></p><ol></ol></div>
+      <div><p><b>32%</b><span>of the top 20%&rsquo;s pay</span></p><ol></ol></div>
+    </div>
+    <p id="line" aria-live="polite"></p>
+    <details class="how"><summary>How we know this</summary><div>
+      <p class="kind">A measure of which tasks AI can reach. It is not a count of jobs or pay that will go.</p>
+      <p>The jobs come from India&rsquo;s 2011&ndash;12 jobs survey, with family work counted at day wages. How far AI reaches each kind of work is the UN labour agency&rsquo;s 2025 score, which we matched to India&rsquo;s list of jobs. So it lays today&rsquo;s AI over the jobs of 2011&ndash;12. Jobs inside each block differ a lot.</p>
+      <p>&ldquo;Office work&rdquo; and small shops together are the quarter of all pay with the highest scores. Shops means owners and shop workers. Their scores come mostly from richer countries and may not fit a small Indian shop. Teachers, nurses and doctors score a little lower, and that step brings in a few managers too. The scores cover today&rsquo;s generative AI. They leave out robots that lift, dig or harvest.</p>
+    </div></details>
+
+    <div class="own" id="own">
+      <div class="lead"><h3>If pay stopped, could people live on what they own?</h3>
+      <p>Savings, shares and property bring in money without work. So far, we have added this up for America only.</p></div>
+      <div class="switch" id="lights" role="group" aria-label="Show"><button type="button" aria-pressed="true">With their pay</button><button type="button" aria-pressed="false">Take the pay away</button></div>
+      <p class="legend"><span>Each window is $25 a month, for one person.</span><span><i class="w"></i>from pay</span><span><i class="r"></i>from what they own</span></p>
+      <canvas id="towers" role="img" aria-label="Three buildings. Each lit window is 25 dollars a month for one person. With pay, the poorest 40 percent have 32 lit windows, the middle 40 percent 101 and the top 20 percent 292. Without pay, 1, 5 and 35 windows stay lit."></canvas>
+      <div class="lots"><div><b>$800</b><span>a month each</span><em>Poorest 40%</em></div><div><b>$2,540</b><span>a month each</span><em>Middle 40%</em></div><div><b>$7,290</b><span>a month each</span><em>Top 20%</em></div></div>
+      <p class="point">For the poorest 40%, almost nothing would be left: about $24 a month. In 2019, Social Security, food aid and tax credits brought them about $270 a month, far more than anything they owned.</p>
+      <details class="how"><summary>How we know this</summary><div>
+        <p class="kind">A count from one survey of one country. It says nothing about India, or about a future with AI.</p>
+        <p>US Census survey of about 60,000 homes, for 2019. The money of each group is shared out over everyone in it, children and pensioners too, before tax. What people own brings each of them $283 a year in the poorest 40%, $1,584 in the middle and $10,514 at the top. That counts dividends, interest, and rent after costs. It leaves out private pensions, and the value of living in a home you own.</p>
+        <p>Of every $100 America&rsquo;s homes get this way, the poorest 40% get $3 to $4. Surveys miss some of the income of the richest, so the top&rsquo;s share is probably larger still. Public help isn&rsquo;t drawn in the windows.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="part" id="progress">
+    <h2>Can we see it coming? Not well enough yet.</h2>
+    <div class="trust">
+      <p>We tested an early version on the past, 189 times, and asked whether the poorest or the top would gain more. It did about as well as giving the same answer every time.</p>
+      <p>Before we trust it, it has to beat that clearly, on surveys nobody here has opened. We write down what we expect, and what would prove us wrong, before we look. <a href="testing.html">See how we test ourselves</a></p>
+    </div>
+    <div class="preds">
+      <h3>Right answers, out of every 100</h3>
+      <canvas id="rack" role="img" aria-label="Two groups of beads. Our model was right 63 times in every 100. Giving the same answer every time is right 65 times."></canvas>
+      <div class="bins"><div><b>63</b><span>our model</span></div><div><b>65</b><span>the same answer every time</span></div></div>
+    </div>
+  </section>
+
+  <section class="part close">
+    <h2>The next time someone promises growth, ask who gains.</h2>
+    <p class="tale">We&rsquo;re building a way to answer.</p>
+    <p class="cta"><a href="../memo2/">Read Memo 2</a><a href="testing.html">How we test ourselves</a><a href="findings.html">More findings</a><a href="memos.html">All memos</a></p>
+  </section>
+</main>
+<footer class="end">
+  <p>Who Gains? is a project by Vir Dahiya and Samrath Chadha.</p>
+  <details>
+    <summary>About the opening game and the drawings</summary>
+    <div>
+    <p>The game uses World Bank household surveys, for 58 countries with two comparable surveys 5 to 12 years apart in which the average rose by about 30% after inflation. We left out three more, Bolivia, Russia and Thailand, because one survey jumps in a way that looks like a change of method. Some countries measure income and some measure spending. The poorest are not always the same people in both years.</p>
+    <p>&ldquo;About the same&rdquo; means all three groups grew within 5 points of each other. In 11 countries the two fastest groups were that close but the third was not, so we don&rsquo;t ask about those. The first three countries were picked because their answers differ. In Uganda, of every extra $100 spent, $16 went to the poorest 40%, $34 to the middle 40% and $50 to the top 20%. Divided by the number of people, that is $1 for a poorer person, $2 for the middle and $6 for the top.</p>
+    <p>People standing higher up have more to live on. The height of the ground is the money itself: someone standing twice as high has twice as much. Each country is drawn to fit its own richest hundredth. The line is smoothed a little, which lowers the very top. The blue first shows how fast each part grew. After the question about dollars it shows the extra money, to the same scale as the ground. The figures are drawings, not real people, built from MakeHuman&rsquo;s free models. The loads, the climbing gear and the speed are a drawing of an idea, that the same slope is harder with less. They are not data. Only where people stand and the colour are.</p>
+    </div>
+  </details>
+</footer>
+<script src="walk.js"></script>
+<script src="gear.js"></script>
+<script src="crowd.js"></script>
+<script src="guess.js"></script>
+<script src="coins.js"></script>
+<script src="objects.js"></script>
+<script src="scenes.js"></script>
+<script src="kit.js"></script>
+<script src="spend.js"></script>
+<script src="film.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

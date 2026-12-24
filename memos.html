@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memos, Who Gains?</title>
+<meta name="description" content="Every memo from Who Gains?, newest first.">
+<meta name="theme-color" content="#16171a">
+<meta property="og:title" content="Who Gains?">
+<meta property="og:description" content="Same growth. Different lives. Before a country picks a plan, it should know who gains.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://virdahiya.github.io/who-gains/memos.html">
+<meta property="og:image" content="https://virdahiya.github.io/who-gains/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e9eaec'/%3E%3Cpath d='M16 16V1a15 15 0 0 1 15 15zM16 16v15A15 15 0 0 1 1 16z' fill='%230b0b0c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap"></noscript>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="memos">
+<header class="top">
+  <nav aria-label="Main"><a class="home" href="index.html">Who Gains?</a><a href="findings.html">Findings</a><a href="testing.html">Testing</a><a href="memos.html" aria-current="page">Memos</a></nav>
+</header>
+<main>
+  <h1>Memos</h1>
+  <p>What we found, what broke, and what we are trying next. Newest first.</p>
+  <p>Each memo is a progress note from its day. Later tests can change what it says.</p>
+  <ol></ol>
+  <noscript><p><a href="../memo2/">Read Memo 2</a></p><p><a href="../memo1/">Read Memo 1</a></p></noscript>
+</main>
+<footer class="end">
+  <p>Who Gains? is a project by Vir Dahiya and Samrath Chadha.</p>
+</footer>
+<script src="memos.js"></script>
+<script>
+document.querySelector('ol').innerHTML = MEMOS.map(m => `<li><a href="${m.link}"><span class="page"><img src="${m.picture}" alt="First page of memo ${m.number}"></span><span class="about"><span>Memo ${m.number}, ${m.date}</span><b>${m.title}</b><span>${m.line}</span></span></a></li>`).join('');
+</script>
+</body>
+</html>
