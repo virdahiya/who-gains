@@ -1,5 +1,5 @@
 /* Four small rooms, each showing the thing the words are about.
-   towers(): what people live on, as lit windows. scales(): where the extra pay came from. homes(): who ends up spending more. rack(): 99 predictions.
+   towers(): what people live on, as lit windows. scales(): where the extra pay came from. homes(): who ends up spending more.
    All use the studio in objects.js: prepared in the background, drawn only while something moves. */
 const ROOM = `
   uniform vec2 uSize; uniform float uDot, uUnit; uniform vec3 uAir; uniform vec2 uFoot; uniform int uRays, uFar, uSoft; in vec2 vAt; out vec4 o;
@@ -89,26 +89,4 @@ function homes(canvas) {
       else if (id < 2.5) { base = mix(vec3(.16, .165, .18), vec3(.34, .345, .365), night); gloss = .06; } else if (id < 3.5) { base = mix(vec3(.60, .605, .62), vec3(.52, .525, .545), night) * (1.0 - .16 * smoothstep(.46, .5, abs(fract(p.y / .19) - .5))); } else { float band = min(abs(here.x), abs(here.z)); base = mix(vec3(.95), vec3(.145, .238, .851), smoothstep(.028, .034, band)); gloss = .14; } }`,
     [0, -.40, -1], (w, h) => { const unit = Math.min(w / 7.1, (h - 40) / 4.1); return { unit, x: w / 2 - unit * .12, y: 40 + unit * .42 }; });
   return r;
-}
-
-/* two sets of right answers, out of 100: ours, and the same answer every time */
-const BINS = [63, 65];
-function rack(canvas) {
-  const pane = studioPane(canvas, `
-    uniform vec2 uSize; uniform float uDot, uTime, uBall, uPer, uGap; uniform int uRows; uniform vec3 uAir; in vec2 vAt; out vec4 o; const float N[2] = float[2](${BINS.map(v => v + '.0')});
-    float dice(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-    float high(float k, int b) { float rest = floor(k / uPer) + .5, t = uTime - k * .030 - dice(vec2(k, float(b))) * .10 - float(b) * .22; if (t < 0.0) return 99.0; float top = uSize.y / uBall + 1.0, y = top - 34.0 * t * t; if (y > rest) return y; float u = t - sqrt((top - rest) / 34.0); return rest + max(0.0, sin(u * 13.0)) * .32 * exp(-u * 9.0); }
-    void main() { float night = step(uAir.r, .4); vec2 p = vec2(vAt.x * uSize.x, vAt.y * uSize.y - 30.0) / uBall; float s = uDot / uBall, span = uPer + uGap; int b = int(clamp(floor(p.x / span), 0.0, 1.0)); float x = p.x - float(b) * span;
-      vec3 c = uAir; float col = floor(x);
-      if (x > -.4 && x < uPer + .6) for (int g = 0; g < 2; g++) for (int r = 0; r < uRows; r++) for (int side = -1; side < 2; side++) { float cc = col + float(side); if (cc < 0.0 || cc >= uPer) continue; float k = float(r) * uPer + cc; if (k >= N[b]) continue; float y = high(k, b); if (y > 90.0) continue; vec2 q = vec2(x - cc - .5, p.y - y);
-          if (g == 0) { float d = length(q - vec2(.16, -.14)); c *= 1.0 - mix(.20, .34, night) * smoothstep(.62, .22, d); continue; }
-          if (side != 0) continue; float d = length(q) / .47; if (d > 1.0 + 3.0 * s) continue; vec3 n = vec3(q / .47, sqrt(max(0.0, 1.0 - d * d))); float sun = max(dot(n, normalize(vec3(-.45, .62, .64))), 0.0), sky = .5 + .5 * n.y, rim = pow(1.0 - n.z, 3.0); vec3 m; float a = smoothstep(1.0 + 2.2 * s, 1.0 - 2.2 * s, d), hot = pow(max(dot(reflect(vec3(0, 0, -1), n), normalize(vec3(-.45, .62, .64))), 0.0), 38.0), win = smoothstep(.16, .05, abs(n.x + .42 - n.y * .1)) * smoothstep(.0, .4, n.y) * smoothstep(.9, .6, n.y);
-          vec3 pale = mix(vec3(.90, .905, .92), vec3(.93, .935, .95), night);
-          m = b == 0 ? mix(vec3(.12, .123, .135), pale, night) : mix(vec3(.56, .57, .59), vec3(.27, .275, .29), night); vec3 l = m * (.16 + .30 * sky + .80 * sun) + vec3(1.0) * (hot * .75 + win * .10) + rim * .10 * mix(vec3(.6), vec3(1.0), night);
-          c = mix(c, l, a); }
-      float line = smoothstep(1.4 * s, 0.0, abs(p.y + .02)) * step(0.0, x) * step(x, uPer); c = mix(c, mix(vec3(.05), vec3(.93), night), line * .8); o = vec4(c + (dice(gl_FragCoord.xy) - .5) / 255.0, 1.0); }`), { gl } = pane;
-  let time = 0, last = null; const me = { END: 3.6,
-    fit(w) { const per = w < 700 ? 8 : 15, gap = w < 700 ? 1.2 : 2.6, ball = w / (2 * per + gap), rows = Math.ceil(65 / per); canvas.style.height = Math.round(rows * ball + ball * 1.1 + 30) + 'px'; last = [per, gap, ball, rows]; if (pane.ready) { pane.size(); gl.uniform1f(pane.at('uPer'), per); gl.uniform1f(pane.at('uGap'), gap); gl.uniform1f(pane.at('uBall'), ball); gl.uniform1i(pane.at('uRows'), rows); me.draw(time); } return [ball * per, ball * gap]; },
-    draw(t) { time = t; if (!pane.ready) return; gl.uniform1f(pane.at('uTime'), t); pane.draw(); } };
-  return me;
 }

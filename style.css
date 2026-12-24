@@ -306,7 +306,6 @@ input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; hei
 
 /* ---- no better than a fixed answer */
 .duel { grid-column: 7 / 13; } .ledger .duel p { max-width: none; margin-top: 20px; display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: baseline; color: var(--ink); } .duel b { font-size: clamp(44px, 5vw, 88px); line-height: 1; letter-spacing: -.055em; } .duel i { grid-column: 1 / 3; height: clamp(20px, 2vw, 34px); margin-top: 10px; background: linear-gradient(90deg, var(--ink) calc(var(--v) * 1%), var(--line) 0); mask: repeating-linear-gradient(90deg, #000 0 .5%, transparent .5% 1%); -webkit-mask: repeating-linear-gradient(90deg, #000 0 .5%, transparent .5% 1%); }
-.preds { margin-top: clamp(72px, 8vw, 136px); } .preds h3 { font-size: clamp(26px, 2.5vw, 42px); line-height: 1.12; letter-spacing: -.028em; max-width: 21em; } #rack { width: 100%; margin-top: 12px; } .bins { display: grid; grid-template-columns: repeat(4, var(--w, 1fr)); column-gap: var(--g, 24px); margin-top: -12px; } .bins b { display: block; font-size: clamp(34px, 4.6vw, 82px); line-height: 1; letter-spacing: -.055em; } .bins span { display: block; margin-top: 6px; font-size: clamp(14px, 1.2vw, 19px); line-height: 1.25; } .bins div + div:nth-child(2) { color: var(--gain); }
 
 /* ---- the light switch */
 .lamp { margin-left: auto; width: 44px; height: 44px; margin-block: -10px; margin-right: -11px; display: grid; place-items: center; flex: none; } .lamp i { width: 20px; height: 20px; border-radius: 50%; border: 1.75px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: transform .5s cubic-bezier(.3, .8, .3, 1); } [data-theme=dark] .lamp i { transform: rotate(180deg); }
@@ -316,8 +315,7 @@ input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; hei
 /* links in the bar land on the heading, not on the empty air above it */
 .part { scroll-margin-top: calc(-1 * clamp(96px, 13vw, 208px) + 46px); } #problem { scroll-margin-top: calc(-1 * clamp(72px, 7vw, 116px) + 34px); } 
 @media (max-width: 800px) { .part .tale, .part .tale + .tale, .early, .idea > .hint, .village, .work, .duel { grid-column: 1 / -1 !important; } .part .tale + .tale { margin-top: 16px; } .village, .work, .duel { margin-top: 30px; } .idea h2 { font-size: 40px; } .tabs span { padding: 11px 9px; font-size: 15px; } .lots.set { height: 112px; padding-top: 28px; } .lots.set::before { content: 'A month, for each person'; font-size: 15px; color: var(--soft); position: absolute; top: 0; } .lots b { font-size: 24px; } .lots span { display: none; } .lots em { font-size: 14px; line-height: 1.2; margin-top: 4px; width: 4.2em; white-space: normal; } #scales { height: 250px; } #homes { height: 250px; } .month > div { aspect-ratio: 1.2; } .legend { font-size: 15px; }  }
-@media (max-width: 345px) { .bins span { font-size: 12.5px; letter-spacing: -.02em; } }
-canvas[hidden] + .lots, canvas[hidden] + .three, canvas[hidden] + .picks, canvas[hidden] + .bins { margin-top: 26px; }
+canvas[hidden] + .lots, canvas[hidden] + .three, canvas[hidden] + .picks { margin-top: 26px; }
 
 /* ---- second thoughts in the opening */
 .onward #again { background: none; color: inherit; padding: 0; text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1px; } .onward #again:hover { background: none; color: var(--gain); } .done #again { display: none; }
@@ -343,7 +341,6 @@ canvas[hidden] + .lots, canvas[hidden] + .three, canvas[hidden] + .picks, canvas
 
 /* ---- trust, and the ending */
 .trust { grid-column: 1 / 13 !important; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; margin-top: clamp(28px, 3vw, 48px); font-size: clamp(20px, 1.7vw, 28px); line-height: 1.36; letter-spacing: -.014em; } .trust p { grid-column: 1 / 7; } .trust p + p { grid-column: 7 / 13; color: var(--soft); } .trust a { color: var(--ink); text-underline-offset: .22em; text-decoration-thickness: 1px; }
-.preds .hint { font-size: 18px; }
 .close { min-height: 92svh; align-content: center; } .close h2 { grid-column: 1 / 13 !important; font-size: min(9.4vw, 19svh); line-height: .94; letter-spacing: -.05em; margin-left: -.03em; } .close .tale { grid-column: 1 / 13 !important; margin-top: clamp(28px, 3vw, 54px); color: var(--ink); } .close .cta { grid-column: 1 / 13; }
 
 /* ---- the testing page */
@@ -359,7 +356,6 @@ canvas[hidden] + .lots, canvas[hidden] + .three, canvas[hidden] + .picks, canvas
 }
 .memos .honest li + li { margin-top: 0; } .memos .honest ol { margin-top: clamp(36px, 4vw, 64px); }
 
-.bins { grid-template-columns: repeat(2, var(--w, 1fr)); } .bins div:first-child { color: var(--gain); } .bins div + div:nth-child(2) { color: inherit; } .preds { margin-top: clamp(48px, 5vw, 88px); } .preds h3 { font-size: clamp(18px, 1.5vw, 25px); letter-spacing: -.014em; }
 .memos .four-tests { grid-template-columns: repeat(4, 1fr); } @media (max-width: 800px) { .memos .four-tests { grid-template-columns: 1fr; } }
 #problem .point { grid-column: 1 / 13; }
 
@@ -449,5 +445,4 @@ canvas[hidden] + .lots, canvas[hidden] + .three, canvas[hidden] + .picks, canvas
 /* a phone on its side: the question and its answers fit the first screen */
 @media (max-height: 500px) and (min-width: 560px) { .open { min-height: 340px; } .open h1 { font-size: 46px; } .words { top: 48px; } #ask { margin-top: 8px; font-size: 17px; max-width: none; } #note { font-size: 14px; margin-top: 2px; }
   .choose { padding-bottom: 8px; } .prompt { padding-bottom: 0; } .prompt b { font-size: 15px; } .open:not(.told) .group span, .open:not(.told) #same span, .open:not(.told) #same::before { font-size: 21px; line-height: 1.4; } .open:not(.told) #same { min-height: 30px; } .group { height: 44px; padding-top: 8px; } .gain { font-size: 28px; } .onward { margin-top: 0; height: 36px; } .bets { margin: 0; } .bets button { font-size: 32px; } }
-/* the beads compare two scores, nobody gains, so no blue */ .bins div:first-child { color: inherit; } .bins div + div:nth-child(2) { color: var(--soft); }
 @media (max-width: 800px) and (orientation: portrait) { .done:not(.turn) .group { height: 66px; } .done:not(.turn) .onward { margin-top: 0; } .done:not(.turn) .onward > * { line-height: 34px; } }

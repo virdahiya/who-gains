@@ -20,7 +20,7 @@
 <script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <noscript><style>
-.choose, #crowd, #coins, .shares, .switch, .bench, #slabs, .pay ol, .tests, #towers, #homes, #scales, #rack, .month, .picks, .guess h4, .again, .hold { display: none !important; }
+.choose, #crowd, #coins, .shares, .switch, .bench, #slabs, .pay ol, .tests, #towers, #homes, #scales, .month, .picks, .guess h4, .again, .hold { display: none !important; }
 .top { position: absolute !important; } .open { height: auto !important; min-height: 0 !important; } .words { position: static !important; padding: 100px var(--edge) 40px !important; }
 #scheme .reveal { display: block !important; }
 </style></noscript>
@@ -76,8 +76,8 @@
       <p>The other makes food cheaper.</p>
       <p>Which leaves your family better off? Who does it leave behind?</p>
     </div>
-    <p class="tale">We&rsquo;re building a model that can compare them: who pays, whose wages move, what gets cheaper, and who loses work.</p>
-    <p class="tale">A first version is running. It can follow the money through real families. We don&rsquo;t trust it yet on how jobs and prices respond. We&rsquo;re starting with India&rsquo;s poorest 40%. The aim is everyone.</p>
+    <p class="tale">We&rsquo;re making an evidence-backed model to see what kinds of growth and policy improve everyone&rsquo;s lives, so that governments and post-AGI economies can steer deliberately. A first version is running, starting with India&rsquo;s poorest 40%.</p>
+    <p class="tale">It&rsquo;s built to compare plans like these: who pays, whose wages move, what gets cheaper, and who loses work.</p>
     <h3 class="early" id="try">Here is an early piece of it. You decide.</h3>
     <p class="hint">The India of 2011&ndash;12, worked out on real families. These are what-ifs, not forecasts.</p>
     <noscript><p>This piece needs JavaScript to run.</p></noscript>
@@ -141,7 +141,7 @@
     <details class="how"><summary>How this works, and why 2011&ndash;12</summary><div>
       <p class="kind">Our own sums. The growth tab is a pattern from the past. The others are what-ifs. None is a forecast.</p>
       <p><b>Why 2011&ndash;12?</b> Newer surveys of what Indian families spend do exist. We don&rsquo;t build with them, because we want to test ourselves against them. A few of their results have reached us by accident, and we log each time, so that test will not be perfectly clean.</p>
-      <p><b>The &#8377;500.</b> It is about &#8377;60,000 crore in all. The figures add up what each person has gained by then, after paying for it. The low and high ends come from the studies behind each part. Help to start earning means giving a poor family an animal to raise, teaching them how, and visiting every week, so they have something to live from afterwards. After 20 years, with the top 20% paying, it gives the poorest &#8377;910. That leans on India&rsquo;s own trial. If it works only as well as the average of the six countries that tried it, India among them, it is &#8377;730. A hard fall means living drops by a quarter or more. Nobody has tried it on so many homes, and what happens after year eight is mostly unmeasured. Jobs are held fixed, which probably hurts the roads most. Some people lose: homes that hire farm hands, and people who rent in towns. A second run from scratch gave the same figures.</p>
+      <p><b>The &#8377;500.</b> It is about &#8377;60,000 crore in all. The figures add up what each person has gained by then, after paying for it. The low and high ends come from the studies behind each part. Help to start earning means giving a poor family an animal to raise, teaching them how, and visiting every week, so they have something to live from afterwards. After 20 years, with the top 20% paying, it gives the poorest &#8377;910. That leans on India&rsquo;s own trial. If it works only as well as the average of the six countries that tried it, India among them, it is &#8377;730. Nobody has tried it on so many homes, and what happens after year eight is mostly unmeasured. Jobs are held fixed, which probably hurts the roads most. Some people lose: homes that hire farm hands, and people who rent in towns. A second run from scratch gave the same figures.</p>
       <p><b>We never add the tabs together, or compare one with another.</b> The &#8377;500 tab adds up everything gained over the years. The payment and day-wage tabs count money a month, as it arrives. The growth tab counts what families went on to spend.</p>
       <p><b>Growth.</b> Between India&rsquo;s states, from 2004&ndash;05 to 2011&ndash;12, 10% more output for each person went with about 3.5% more household spending, for poor and rich alike. That is a link between states, not proof of cause. Low and high are the ends of its 95% range. In the official spending survey for all of India, the top 20% did better: about 28% more, against about 20% for the poorest. Another survey, which followed the same families, points the other way. If surveys miss part of growth, as many think, the poorest would get &#8377;42 to &#8377;66.</p>
       <p><b>The payment.</b> We made up the two choices. They show what a trade between fairness and leaks can look like; no government offered them. Each moves 1% of what India produced. When everyone pays, each pays by what they spend, so the top 20% cover 47% of it. In the other case they cover 73%. In 2011&ndash;12 about 58 of every 100 rupees of subsidised grain reached families. About 94 of every 100 rupees of Andhra Pradesh&rsquo;s pensions did.</p>
@@ -248,15 +248,10 @@
   </section>
 
   <section class="part" id="progress">
-    <h2>Can we see it coming? Not well enough yet.</h2>
+    <h2>Can we see it coming? Not yet, but we&rsquo;re closer.</h2>
     <div class="trust">
-      <p>We tested an early version on the past, 189 times, and asked whether the poorest or the top would gain more. It did about as well as giving the same answer every time.</p>
-      <p>Before we trust it, it has to beat that clearly, on surveys nobody here has opened. We write down what we expect, and what would prove us wrong, before we look. <a href="testing.html">See how we test ourselves</a></p>
-    </div>
-    <div class="preds">
-      <h3>Right answers, out of every 100</h3>
-      <canvas id="rack" role="img" aria-label="Two groups of beads. Our model was right 63 times in every 100. Giving the same answer every time is right 65 times."></canvas>
-      <div class="bins"><div><b>63</b><span>our model</span></div><div><b>65</b><span>the same answer every time</span></div></div>
+      <p>We gave a newer model 20 years of real changes in American jobs and pay, and asked how much faster or slower than average each group&rsquo;s income would grow. Letting people in it change jobs cut its average error from 3.3 percentage points to 1.3.</p>
+      <p>Across 102 countries, an early version couldn&rsquo;t reliably tell whether the poorest or the top would gain more. That&rsquo;s what we&rsquo;re working on. <a href="testing.html">See how we test ourselves</a></p>
     </div>
   </section>
 

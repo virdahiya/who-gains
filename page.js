@@ -110,7 +110,3 @@
   const show = () => { const v = DAYS[w][y]; big.textContent = v.toFixed(1); tiles.forEach((d, i) => { const part = Math.min(1, Math.max(0, v - i)); d.classList.toggle('on', part > .02); d.style.setProperty('--part', part > .02 ? part : 1); }); where.forEach((b, i) => b.setAttribute('aria-pressed', i === w)); years.forEach((b, i) => b.setAttribute('aria-pressed', i === y)); };
   where.forEach((b, i) => b.addEventListener('click', () => { touched = true; w = i; show(); })); years.forEach((b, i) => b.addEventListener('click', () => { touched = true; y = i; show(); })); show();
   if (!calm.matches) arrive(box.querySelector('.month'), .6, () => { if (touched) return; y = 0; show(); const next = () => { if (touched || y > 2) return; y++; show(); setTimeout(next, 1150); }; setTimeout(next, 1500); }); }
-
-/* right answers out of 100, one bead each */
-{ const box = $('.preds'), canvas = $('#rack'); let r = null, t = 0, wake = () => {}, going = false;
-  try { r = rack(canvas); wake = mover(canvas, dt => { if (going) t += dt; r.draw(t); return going && t < r.END; }); if (calm.matches) t = 9; sized(box, () => { const [w, g] = r.fit(box.clientWidth), s = $('.bins').style; s.setProperty('--w', w + 'px'); s.setProperty('--g', g + 'px'); r.draw(t); }); arrive(canvas, .35, () => { going = true; if (!calm.matches) wake(); }); } catch (e) { console.warn(e.message); canvas.hidden = true; } }
